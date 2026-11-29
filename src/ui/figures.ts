@@ -136,6 +136,8 @@ export function figureSvg(fig: Fig, k?: number, zone?: Zone): string {
   const first = vals[0];
   const A = (sel: (x: Joints) => string) => anim('d', vals.map(sel), times, dur);
   const parts: string[] = [];
+  // the foam roller or the ball, on the same timeline as the body (2026-11-29)
+  const rolls = fig.roller ? timeline((k === undefined ? fig.k : [fig.k[k]]).map((p) => p.r ?? [0, 0]), hold, move).vals : [];
   if (fig.floor !== false) parts.push(`<path d="M-60 ${FLOOR + 2.8}H160" stroke-width="1.6" opacity=".55"/>`);
   if (fig.wall !== undefined) parts.push(`<path d="M${fig.wall} -40V${FLOOR + 2.8}" stroke-width="2.4" opacity=".6"/>`);
   if (fig.bar !== undefined) parts.push(`<path d="M-60 ${fig.bar}H160" stroke-width="2.6" opacity=".75"/>`);
@@ -143,6 +145,11 @@ export function figureSvg(fig: Fig, k?: number, zone?: Zone): string {
   if (frames.length > 1) {
     const end = frames[frames.length - 1];
     parts.push(`<g class="fig-ghost">${body(end, fig, 0.16)}<circle cx="${f(end.head[0])}" cy="${f(end.head[1])}" r="${HEAD}" fill="currentColor" stroke="none" opacity=".16"/></g>`);
+  }
+  if (fig.roller && rolls.length) {
+    const R = fig.roller;
+    parts.push(`<circle class="fig-roll" cx="${f(rolls[0][0])}" cy="${f(rolls[0][1])}" r="${R}" stroke-width="2.6" opacity=".85">${anim('cx', rolls.map((p) => f(p[0])), times, dur)}${anim('cy', rolls.map((p) => f(p[1])), times, dur)}</circle>`);
+    if (R > 3.5) parts.push(`<circle cx="${f(rolls[0][0])}" cy="${f(rolls[0][1])}" r="${(R * 0.38).toFixed(1)}" stroke-width="1.4" opacity=".5">${anim('cx', rolls.map((p) => f(p[0])), times, dur)}${anim('cy', rolls.map((p) => f(p[1])), times, dur)}</circle>`);
   }
   if (zone) {
     const zs = vals.map((j) => zonePt(zone, j));
@@ -153,7 +160,7 @@ export function figureSvg(fig: Fig, k?: number, zone?: Zone): string {
     `<circle cx="${f(first.head[0])}" cy="${f(first.head[1])}" r="${HEAD}" fill="currentColor" stroke="none">${anim('cx', vals.map((s) => f(s.head[0])), times, dur)}${anim('cy', vals.map((s) => f(s.head[1])), times, dur)}</circle>`,
   );
   // zoom on the figure: the box around every pose, at the 100 × 84 aspect, never closer than 46 units wide
-  const pts = (fig.k.map(joints)).flatMap((j) => j.all);
+  const pts = [...(fig.k.map(joints)).flatMap((j) => j.all), ...fig.k.flatMap((p) => (p.r && fig.roller ? [p.r] : []))];
   let x0 = Math.min(...pts.map((p) => p[0])) - 8;
   let x1 = Math.max(...pts.map((p) => p[0])) + 8;
   let y0 = Math.min(...pts.map((p) => p[1])) - 9;

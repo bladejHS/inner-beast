@@ -257,7 +257,7 @@ export const WEEK: Day[] = [
       { id: 'sun-flow', kind: 'routine', name: 'Mobility Flow (Full Body)', dose: '12 min', routine: 'flow', min: 12, tip: '10–15 minute de mobilitate pe tot corpul. Te miști cu intenție, nu cu intensitate. Insiști pe zonele tensionate sau febrile.' },
       { id: 'sun-stretch', kind: 'routine', name: 'Stretching', dose: '12 min', routine: 'stretch', min: 12, tip: '10–15 minute de întinderi, fiecare ținută 45–60 de secunde.' },
       { id: 'sun-foam', kind: 'routine', name: 'Foam Roll / Trigger Point', dose: '6 min', routine: 'foam', min: 6, tip: 'După nevoie: rola sau mingea pe zonele încărcate ale săptămânii.' },
-      { id: 'sun-breath', kind: 'breath', name: 'Deep Breathing / Mindset Reset', dose: '5 min', min: 5, tip: 'Aici te faci mai bun: nu sări peste ea. Respirație lentă, apoi te gândești la săptămâna care vine. Hidratează-te, mănâncă bine și prioritizează somnul.' },
+      { id: 'sun-breath', kind: 'breath', name: 'Deep Breathing / Mindset Reset', dose: '5 min', min: 5, tip: 'Aici te faci mai bun: nu sări peste ea. Alegi 4-7-8 sau Wim Hof. Respirație lentă, apoi te gândești la săptămâna care vine. Hidratează-te, mănâncă bine și prioritizează somnul.' },
     ],
   },
 ];

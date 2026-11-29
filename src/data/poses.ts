@@ -11,6 +11,8 @@ export interface Pose {
   c?: number;
   a: [[number, number], [number, number]];
   l: [[number, number], [number, number]];
+  /** Centre of the foam roller or the ball under the body in this pose (2026-11-29, the foam roll moves). */
+  r?: [number, number];
 }
 
 export interface Fig {
@@ -21,6 +23,8 @@ export interface Fig {
   bar?: number;
   stick?: boolean;
   slow?: boolean;
+  /** Radius of the roller (or ball) drawn at each pose's `r`. */
+  roller?: number;
   alt?: string;
 }
 
@@ -395,6 +399,50 @@ export const POSES: Record<string, Fig> = {
       { p: [50, 70], t: 180, tl: 0.7, a: mirror(4, 0), l: mirror(78, 78) },
     ],
   },
+  // ---- Sunday's foam roll (2026-11-29, the user: animations for Sunday). The roller stays where it is and the body
+  // rolls over it, so the drawing shows which part travels over the roller. ----
+  'Foam Roll: Calves': {
+    roller: 4.5, slow: true,
+    k: [
+      { p: [40, 70], t: -125, h: -110, a: both(-8, -8), l: both(85, 92), r: [65, 73.5] },
+      { p: [47, 70], t: -125, h: -110, a: both(-8, -8), l: both(85, 92), r: [65, 73.5] },
+    ],
+  },
+  'Foam Roll: Quads': {
+    roller: 5.5, slow: true,
+    k: [
+      { p: [52, 66], t: -100, h: -95, a: both(0, -90), l: both(92, 90), r: [62, 72.5] },
+      { p: [58, 66], t: -100, h: -95, a: both(0, -90), l: both(92, 90), r: [62, 72.5] },
+    ],
+  },
+  'Foam Roll: Hamstrings': {
+    roller: 4.5, slow: true,
+    k: [
+      { p: [40, 70], t: -125, h: -110, a: both(-8, -8), l: both(86, 90), r: [48, 73.5] },
+      { p: [46, 70], t: -125, h: -110, a: both(-8, -8), l: both(86, 90), r: [48, 73.5] },
+    ],
+  },
+  'Foam Roll: Glutes': {
+    roller: 4.5, slow: true,
+    k: [
+      { p: [47, 67], t: -120, h: -105, a: both(-15, -15), l: [[120, 10], [128, 14]], r: [45, 73.5] },
+      { p: [43, 67], t: -120, h: -105, a: both(-15, -15), l: [[120, 10], [128, 14]], r: [45, 73.5] },
+    ],
+  },
+  'Foam Roll: Upper Back': {
+    roller: 5.5, slow: true,
+    k: [
+      { p: [56, 71], t: -100, h: -110, a: both(-150, 70), l: both(140, 10), r: [36, 72.5] },
+      { p: [61, 71], t: -100, h: -110, a: both(-150, 70), l: both(140, 10), r: [41, 72.5] },
+    ],
+  },
+  'Trigger Point: Chest & Shoulders': {
+    roller: 2.8, wall: 58.5,
+    k: [
+      { p: [50, 46], t: 172, h: 175, a: [[10, 6], [40, 150]], l: both(4, 2), r: [55.6, 27] },
+      { p: [50, 44.5], t: 172, h: 175, a: [[10, 6], [40, 150]], l: both(4, 2), r: [55.6, 25.5] },
+    ],
+  },
 };
 
 export type Zone = 'hips' | 'groin' | 'hamstrings' | 'quads' | 'calves' | 'back' | 'chest' | 'shoulders' | 'arms' | 'neck' | 'wrists' | 'body';
@@ -416,6 +464,12 @@ export const ZONE_NAMES: Record<Zone, string> = {
 
 /** Where the move should be felt; the illustration marks it with a pulsing spot. */
 export const ZONES: Record<string, Zone> = {
+  'Foam Roll: Calves': 'calves',
+  'Foam Roll: Quads': 'quads',
+  'Foam Roll: Hamstrings': 'hamstrings',
+  'Foam Roll: Glutes': 'hips',
+  'Foam Roll: Upper Back': 'back',
+  'Trigger Point: Chest & Shoulders': 'chest',
   'Jumping Jacks': 'body',
   'Arm Circles': 'shoulders',
   'Shoulder Rolls': 'shoulders',

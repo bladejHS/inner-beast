@@ -179,17 +179,7 @@ export function startBlock(raw: Block): void {
     case 'wimhof':
       return openWimHof(b.id);
     case 'breath':
-      // 2026-11-29, the user: "la respirație profundă să adaugi Wim Hof". Both count for the block.
-      return openSheet(`<h2>${esc(b.name)}</h2>
-        <p class="dim">Alegi cum respiri azi. Oricare dintre ele bifează blocul.</p>
-        <div class="btn-row" style="margin-top:16px;flex-direction:column;gap:10px">
-          <button class="btn" data-a="br:478"><b>Respirație 4-7-8</b> · lentă, calmează</button>
-          <button class="btn ghost" data-a="br:wh"><b>Wim Hof</b> · 3 runde: respirații adânci, apneea, revenire</button>
-        </div>
-        <p class="small" style="margin-top:12px">Wim Hof doar așezat sau întins, niciodată în apă, la volan sau în picioare.</p>`, {
-        'br:478': () => { closeSheet(); openBreath(b.id); },
-        'br:wh': () => { closeSheet(); openWimHof(b.id); },
-      });
+      return openBreath(b.id);
   }
 }
 
